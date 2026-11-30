@@ -11,8 +11,8 @@ jobs:
   flake8_tests:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.x'
       - name: Install flake8
@@ -25,7 +25,7 @@ jobs:
     container:
       image: debian:trixie
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: install pixi
         uses: prefix-dev/setup-pixi@v0.10.2
         with:
@@ -41,7 +41,7 @@ jobs:
   macos-15_tests:
     runs-on: macos-15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: prefix-dev/setup-pixi@v0.9.4
         with:
           manifest-path: .github/workflows/pixi/pixi.toml
@@ -55,7 +55,7 @@ jobs:
   windows-2025_tests:
     runs-on: windows-2025
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: prefix-dev/setup-pixi@v0.9.4
         with:
           manifest-path: .github/workflows/pixi/pixi.toml
@@ -73,8 +73,8 @@ jobs:
       matrix:
         os: [debian13, debian12, ubuntu26.10, ubuntu26.04, ubuntu24.04]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
 
       - name: Build the docker
         env:

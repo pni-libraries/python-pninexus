@@ -1,7 +1,6 @@
 #!/usr/bin/env python
 #File: attributes_properties.py
 
-from __future__ import print_function
 import pni.io.nx.h5 as nexus
 
 f = nexus.create_file("attributes_properties.nxs",overwrite=True)

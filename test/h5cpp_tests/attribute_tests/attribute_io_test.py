@@ -20,11 +20,9 @@
 # Created on: Jan 30, 2018
 #     Author: Eugen Wintersberger <eugen.wintersberger@desy.de>
 #
-from __future__ import print_function
 import unittest
 import numpy
 import os
-import sys
 import numpy.testing as npt
 from pninexus import h5cpp
 from pninexus.h5cpp.file import AccessFlags
@@ -141,18 +139,14 @@ class AttributeIOTests(unittest.TestCase):
 
     def testStringUTF8ScalarVariableLength(self):
 
-        data = u"\u03bcm"
-        bdata = b"\xce\xbcm"
+        data = "\u03bcm"
         # dtype = String.variable()
         # dtype.encoding = h5cpp.datatype.CharacterEncoding.UTF8
         a = self.root.attributes.create(
             "StringUTF8ScalarVLength", kVariableUTF8)
         a.write(data)
         r = a.read()
-        if sys.version_info > (3,):
-            self.assertEqual(r, data)
-        else:
-            self.assertEqual(r, bdata)
+        self.assertEqual(r, data)
 
     def testStringArray(self):
 
@@ -175,18 +169,14 @@ class AttributeIOTests(unittest.TestCase):
 
     def testStringUTF8ArrayVariableLength(self):
 
-        data = numpy.array([u"\u03bcm", u"\u03bcA"])
-        bdata = numpy.array([b'\xce\xbcm', b'\xce\xbcA'])
+        data = numpy.array(["\u03bcm", "\u03bcA"])
         dtype = String.variable()
         dtype.encoding = h5cpp.datatype.CharacterEncoding.UTF8
         a = self.root.attributes.create(
             "StringUTF8ArrayVLength", dtype, (2,))
         a.write(data)
         r = a.read()
-        if sys.version_info > (3,):
-            npt.assert_array_equal(r, data)
-        else:
-            npt.assert_array_equal(r, bdata)
+        npt.assert_array_equal(r, data)
 
     def testIntArray(self):
 

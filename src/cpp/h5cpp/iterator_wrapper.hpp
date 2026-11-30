@@ -87,11 +87,7 @@ void wrap_iterator(const char *class_name)
   class_<WrapperT>(class_name,init<Iterator,Iterator>())
             .def("increment",&WrapperT::increment)
             .def("__iter__",&WrapperT::__iter__)
-#if PY_MAJOR_VERSION >= 3
             .def("__next__",&WrapperT::next);
-#else
-            .def("next",&WrapperT::next);
-#endif
 
 }
     

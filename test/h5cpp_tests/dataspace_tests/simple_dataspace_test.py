@@ -20,7 +20,6 @@
 # Created on: Jan 25, 2018
 #     Author: Eugen Wintersberger <eugen.wintersberger@desy.de>
 #
-from __future__ import print_function
 import unittest
 # import os
 # import numpy

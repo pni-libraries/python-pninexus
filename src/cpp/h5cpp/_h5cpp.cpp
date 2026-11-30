@@ -43,18 +43,11 @@ using namespace boost::python;
 #include "errors.hpp"
 
 
-#if PY_MAJOR_VERSION >= 3
 static void * init_numpy()
 {
     import_array();
     return NULL;
 }
-#else 
-static void init_numpy()
-{
-    import_array();
-}
-#endif
 
 std::string path_to_string(const hdf5::Path &self)
 {

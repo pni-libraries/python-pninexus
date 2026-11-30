@@ -43,18 +43,11 @@ extern "C"{
 #include <h5cpp/datatype/datatype.hpp>
 #include <h5cpp/datatype/enum.hpp>
 
-#if PY_MAJOR_VERSION >= 3
 static void * init_numpy()
 {
     import_array();
     return NULL;
 }
-#else 
-static void init_numpy()
-{
-    import_array();
-}
-#endif
 
 namespace {
 

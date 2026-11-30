@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 #file: nxgroup_ex2.py
-from __future__ import print_function
 import pni.io.nx.h5 as nexus
 
 nxfile = nexus.create_file("nxgroup_ex2.nxs",overwrite=True)

@@ -94,7 +94,6 @@ An internal links can be created linke this
 
 .. code-block:: python
     
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.open_file("master.nxs",False)
@@ -114,7 +113,6 @@ of an existing object. In this case the above example would look like this
 
 .. code-block:: python
     
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.open_file("master.nxs",False)
@@ -136,7 +134,6 @@ starts with a filename
 
 .. code-block:: python
     
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.open_file("master.nxs",False)

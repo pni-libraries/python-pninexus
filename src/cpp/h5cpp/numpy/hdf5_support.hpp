@@ -91,10 +91,8 @@ template<> class TypeTrait<numpy::ArrayAdapter>
         case NPY_COMPLEX256: return hdf5::datatype::create<std::complex<long double>>();
 #endif
         case NPY_BOOL: return hdf5::datatype::create<bool>();
-#if PY_MAJOR_VERSION >= 3
         case NPY_UNICODE:
           return hdf5::datatype::String::fixed(array.itemsize());
-#endif
         case NPY_STRING:
         {
           String type = String::fixed(array.itemsize());

@@ -1,5 +1,4 @@
 
-from __future__ import print_function
 import sys
 
 
@@ -76,10 +75,7 @@ class package(object):
         self.name = pkgname
 
     def _decode(self, data):
-        if sys.version_info.major >= 3:
-            return data.decode('utf-8')
-        else:
-            return data
+        return data.decode('utf-8')
 
     def _get_library_dirs(self):
         result = self._decode(

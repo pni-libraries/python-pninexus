@@ -32,7 +32,6 @@ for all data types supported by pninexus.
 import numpy as np
 import numpy.random as random
 # from functools import reduce
-import sys
 
 
 # these are the typecodes supported by pninexus
@@ -90,12 +89,8 @@ else:
     _type_desc["complex128"] = type_desc(np.dtype("complex256"), np.complex128)
 
 
-if sys.version_info[0] >= 3:
-    _typecodes += "unicode"
-    _type_desc["string"] = type_desc(np.dtype("unicode"), np.unicode_)
-else:
-    _typecodes += "string"
-    _type_desc["string"] = type_desc(np.dtype("string"), np.str_)
+_typecodes += "unicode"
+_type_desc["string"] = type_desc(np.dtype("unicode"), np.str_)
 
 
 # ----------------------------------------------------------------------------

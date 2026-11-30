@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 #File: attribute_io.py
-from __future__ import print_function
 import numpy
 import pni.io.nx.h5 as nexus 
 

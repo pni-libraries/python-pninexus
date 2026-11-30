@@ -1,4 +1,3 @@
-from __future__ import print_function
 from pninexus import  h5cpp
 from pninexus.h5cpp.node import Dataset
 from pninexus.h5cpp.file import AccessFlags
