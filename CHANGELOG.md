@@ -1,10 +1,11 @@
 # ChangeLog
 
-## 3.X.Y - 2026-XX-YY
+## 3.7.0 - 2026-11-30
 - add ububtu 26.10 tests ([#260](https://github.com/pni-libraries/python-pninexus/pull/260)
 - add numpy to pyproject.toml file ([#258](https://github.com/pni-libraries/python-pninexus/pull/258)
 - update URL for the HDRI repository ([#258](https://github.com/pni-libraries/python-pninexus/pull/262)
 - remove python2 support
+- add create_from_string_with_report, create_from_file_with_report, Dialect and SkippedObject for libpninexus with xml dialects
 
 ## 3.6.1 - 2026-10-15
 - add pyproject.toml file ([#247](https://github.com/pni-libraries/python-pninexus/pull/254)

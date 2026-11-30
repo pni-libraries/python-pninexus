@@ -16,10 +16,10 @@ except ImportError:
     BuildDoc = None
 
 name = "pninexus"
-version = "3.6.1"
-release = "3.6.1"
+version = "3.7.0"
+release = "3.7.0"
 # documentation for release with one '.' is stored as v:latest
-# release = "3.6"
+# release = "3.7"
 
 
 def get_build_tools():

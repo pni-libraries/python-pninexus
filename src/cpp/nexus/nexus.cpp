@@ -38,6 +38,13 @@ extern "C"{
 #include "wrappers.hpp"
 #include "list_converters.hpp"
 
+// xml dialects and reports of skipped elements, libpninexus >= 3.7
+#if __has_include(<pni/nexus/xml/dialect.hpp>)
+#define PNINEXUS_XML_REPORT 1
+#include <pni/nexus/xml/dialect.hpp>
+#include <pni/nexus/xml/skipped_objects.hpp>
+#endif
+
 
 //import here the namespace for the nxh5 module
 using namespace boost::python;
@@ -48,6 +55,36 @@ static void * init_numpy()
     import_array();
     return NULL;
 }
+
+#ifdef PNINEXUS_XML_REPORT
+//!
+//! skipped xml elements as a list of (tag, path, reason, xml) tuples
+//!
+static list skipped_to_list(const nexus::xml::SkippedObjects &skipped)
+{
+  list result;
+  for(const auto &object: skipped)
+    result.append(boost::python::make_tuple(object.tag, object.path,
+                                            object.reason, object.xml));
+  return result;
+}
+
+static list create_from_string_with_report(const hdf5::node::Node &parent,
+                                           const std::string &xml,
+                                           nexus::xml::Dialect dialect)
+{
+  return skipped_to_list(
+      nexus::xml::create_from_string_with_report(parent, xml, dialect));
+}
+
+static list create_from_file_with_report(const hdf5::node::Node &parent,
+                                         const fs::path &path,
+                                         nexus::xml::Dialect dialect)
+{
+  return skipped_to_list(
+      nexus::xml::create_from_file_with_report(parent, path, dialect));
+}
+#endif
 
 
 
@@ -91,6 +128,18 @@ BOOST_PYTHON_MODULE(_nexus)
 
   def("create_from_file",&nexus::xml::create_from_file,(arg("parent"),arg("path")));
   def("create_from_string",&nexus::xml::create_from_string,(arg("parent"),arg("xml")));
+
+#ifdef PNINEXUS_XML_REPORT
+  enum_<nexus::xml::Dialect>("Dialect")
+      .value("PNINEXUS", nexus::xml::Dialect::PNINEXUS)
+      .value("NEXDATAS", nexus::xml::Dialect::NEXDATAS);
+  def("_create_from_string_with_report", &create_from_string_with_report,
+      (arg("parent"), arg("xml"),
+       arg("dialect")=nexus::xml::Dialect::PNINEXUS));
+  def("_create_from_file_with_report", &create_from_file_with_report,
+      (arg("parent"), arg("path"),
+       arg("dialect")=nexus::xml::Dialect::PNINEXUS));
+#endif
 
   GroupListToTuple();
   DatasetListToTuple();
