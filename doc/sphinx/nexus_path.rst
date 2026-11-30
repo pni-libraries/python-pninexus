@@ -160,7 +160,6 @@ which are both read- and writeable
 
 .. code-block:: python
     
-    from __future__ import print_function
     from pninexus import nexus
 
     path = nexus.Path.from_string("test.nxs://:NXentry/:NXinstrument/:NXsample/:NXtransformation/x@units")
@@ -178,7 +177,6 @@ accessible via the :py:attr:`front` and the last element vai the
 
 .. code-block:: python
 
-    from __future__ import print_function
     from pninexus import nexus
 
     path =  nexus.Path.from_string("/:NXentry/:NXinstrument")
@@ -197,7 +195,6 @@ Appending and prepending elements to the *object-section*
 
 .. code-block:: python
 
-    from __future__ import print_function
     from pninexus import nexus
 
     path = nexus.Path.from_string("/")
@@ -217,7 +214,6 @@ Using a path as a stack
 
 .. code-block:: python
 
-    from __future__ import print_function
     from pninexus import nexus
 
     path = nexus.Path.from_string("/:NXentry/:NXinstrument/mythen:NXdetector/data")
@@ -243,7 +239,6 @@ One can iterate of the *object-section* of a path
 
 .. code-block:: python
 
-    from __future__ import print_function
     from pninexus import nexus
     
     path = nexus.Path.from_string(":NXentry/:NXinstrument/:NXdetector/data")
@@ -255,7 +250,6 @@ To check if two paths are matching use the :py:func:`match` function
 
 .. code-block:: python
 
-    from __future__ import print_function
     from pninexus import nexus
 
     det_path = nexus.Path.from_string("/:NXentry/:NXinstrument/:NXdetector")

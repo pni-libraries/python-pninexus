@@ -1,4 +1,3 @@
-from __future__ import print_function
 from pninexus import h5cpp
 from pninexus.h5cpp import Path
 from pninexus.h5cpp.node import Group,link

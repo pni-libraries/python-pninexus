@@ -1,5 +1,4 @@
 # setup script for python-pninexus
-from __future__ import print_function
 import sys
 import os
 import os.path
@@ -303,7 +302,6 @@ setup(
         'Topic :: Scientific/Engineering :: Physics',
         'Topic :: Software Development :: Libraries :: Python Modules',
         # 'License :: OSI Approved :: GNU General Public License v2 (GPLv2)',
-        # 'Programming Language :: Python :: 2.7',
         # 'Programming Language :: Python :: 3.7',
         # 'Programming Language :: Python :: 3.8',
         # 'Programming Language :: Python :: 3.9',

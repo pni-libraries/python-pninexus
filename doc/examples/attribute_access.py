@@ -1,6 +1,5 @@
 #!/usr/bin/env python
 #File: attribute_access.py
-from __future__ import print_function
 import pni.io.nx.h5 as nexus 
 
 f = nexus.create_file("attributes_access.nxs",overwrite=True)

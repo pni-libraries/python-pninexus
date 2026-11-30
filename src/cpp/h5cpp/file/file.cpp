@@ -36,18 +36,11 @@ extern "C"{
 #include "../common/io.hpp"
 #include "../numpy/numpy.hpp"
 
-#if PY_MAJOR_VERSION >= 3
 static void * init_numpy()
 {
     import_array();
     return NULL;
 }
-#else
-static void init_numpy()
-{
-    import_array();
-}
-#endif
 
 
 

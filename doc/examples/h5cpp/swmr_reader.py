@@ -1,4 +1,3 @@
-from __future__ import print_function
 from pni.io import h5cpp
 from pni.io import nexus
 import time

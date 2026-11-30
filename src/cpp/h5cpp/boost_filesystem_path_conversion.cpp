@@ -43,11 +43,7 @@ PythonObjectToBoostFilesystemPath::PythonObjectToBoostFilesystemPath()
 
 void *PythonObjectToBoostFilesystemPath::convertible(PyObject *ptr)
 {
-#if PY_MAJOR_VERSION >= 3
   if(!PyUnicode_Check(ptr)) return nullptr;
-#else
-  if(!PyString_Check(ptr)) return nullptr;
-#endif
 
   return ptr;
 }

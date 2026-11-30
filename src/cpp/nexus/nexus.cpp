@@ -43,18 +43,11 @@ extern "C"{
 using namespace boost::python;
 using namespace pni;
 
-#if PY_MAJOR_VERSION >= 3
 static void * init_numpy()
 {
     import_array();
     return NULL;
 }
-#else 
-static void init_numpy()
-{
-    import_array();
-}
-#endif
 
 
 

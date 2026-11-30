@@ -1,4 +1,3 @@
-from __future__ import print_function
 # from pni.io.nx import nxpath
 from pni.io.nx import make_path
 # from pni.io.nx import is_root_element

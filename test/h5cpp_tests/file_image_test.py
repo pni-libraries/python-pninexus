@@ -21,7 +21,6 @@
 # Created on: Oct 2, 2015
 #     Author: Jan Kotanski <jan.kotanski@desy.de>
 #
-from __future__ import print_function
 import unittest
 import os
 

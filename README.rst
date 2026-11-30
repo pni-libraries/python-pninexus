@@ -26,7 +26,7 @@ Python bindings for PNI/NeXus and h5cpp
 
 Python wrapper for the `h5cpp <https://github.com/ess-dmsc/h5cpp>`__ and
 `libpninexus <https://github.com/pni-libraries/libpninexus>`__ C++
-libraries. The wrapper supports Python 2.X and 3.X.
+libraries. The wrapper supports Python 3.
 
 Installation
 ------------
@@ -112,14 +112,6 @@ Finally,
        $ apt-get update
        $ apt-get install python3-pninexus
 
-or
-
-::
-
-       $ apt-get update
-       $ apt-get install python-pninexus
-
-for python2.
 
 
 Manylinux wheels from PyPI

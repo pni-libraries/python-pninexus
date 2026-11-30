@@ -121,19 +121,13 @@ struct VarLengthStringTrait<numpy::ArrayAdapter>
 	{
 #if PY_VERSION_HEX >= 0x030d0000
 	  ptr = Py_GetConstant(Py_CONSTANT_EMPTY_STR);
-#elif PY_MAJOR_VERSION >= 3
-	  ptr = PyUnicode_FromString("");
 #else
-	  ptr = PyString_FromString("");
+	  ptr = PyUnicode_FromString("");
 #endif
 	}
       else
 	{
-#if PY_MAJOR_VERSION >= 3
 	  ptr = PyUnicode_FromString(string);
-#else
-	  ptr = PyString_FromString(string);
-#endif
 	}
       if(ptr==NULL)
       {

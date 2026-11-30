@@ -20,10 +20,8 @@
 # Created on: Jan 31, 2018
 #     Author: Eugen Wintersberger <eugen.wintersberger@desy.de>
 #
-from __future__ import print_function
 import unittest
 import os
-import sys
 from pninexus import h5cpp
 from pninexus.h5cpp.file import AccessFlags
 from pninexus.h5cpp.node import Dataset
@@ -117,8 +115,7 @@ class DatasetAllIOTests(unittest.TestCase):
         self.assertEqual(read, "hello world")
 
     def testWriteVariableLengthUTF8Scalar(self):
-        data = u"\u03bcm"
-        bdata = b"\xce\xbcm"
+        data = "\u03bcm"
         dtype = h5cpp.datatype.String.variable()
         dtype.encoding = h5cpp.datatype.CharacterEncoding.UTF8
         dataset = Dataset(
@@ -126,14 +123,10 @@ class DatasetAllIOTests(unittest.TestCase):
             dtype, Scalar())
         dataset.write(data)
         read = dataset.read()
-        if sys.version_info > (3,):
-            self.assertEqual(read, data)
-        else:
-            self.assertEqual(read, bdata)
+        self.assertEqual(read, data)
 
     def testWriteVariableLengthEmptyScalar(self):
-        data = u""
-        bdata = b""
+        data = ""
         dtype = h5cpp.datatype.String.variable()
         # dtype.encoding = h5cpp.datatype.CharacterEncoding.UTF8
         dataset = Dataset(
@@ -141,10 +134,7 @@ class DatasetAllIOTests(unittest.TestCase):
             dtype, Scalar())
         # dataset.write(data)
         read = dataset.read()
-        if sys.version_info > (3,):
-            self.assertEqual(read, data)
-        else:
-            self.assertEqual(read, bdata)
+        self.assertEqual(read, data)
 
     def testWriteIntegerArray(self):
 
@@ -256,8 +246,7 @@ class DatasetAllIOTests(unittest.TestCase):
 
     def testWriteVariableLengthStringUTF8Array(self):
 
-        data = numpy.array([u"\u03bcm", u"\u03bcA"])
-        bdata = numpy.array([b'\xce\xbcm', b'\xce\xbcA'])
+        data = numpy.array(["\u03bcm", "\u03bcA"])
         dtype = h5cpp.datatype.String.variable()
         dtype.encoding = h5cpp.datatype.CharacterEncoding.UTF8
         dataset = Dataset(
@@ -267,7 +256,4 @@ class DatasetAllIOTests(unittest.TestCase):
             Simple((2,)))
         dataset.write(data)
         read = dataset.read()
-        if sys.version_info > (3,):
-            npt.assert_array_equal(read, data)
-        else:
-            npt.assert_array_equal(read, bdata)
+        npt.assert_array_equal(read, data)

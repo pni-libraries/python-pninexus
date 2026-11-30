@@ -71,18 +71,10 @@ void* dict_to_nxpath_element_converter::convertible(PyObject *obj_ptr)
 
 
     //check value types - must both be strings
-#if PY_MAJOR_VERSION >= 3
     if(!PyUnicode_Check(object(d["name"]).ptr())) 
-#else
-    if(!PyString_Check(object(d["name"]).ptr())) 
-#endif
         return nullptr;
 
-#if PY_MAJOR_VERSION >= 3
     if(!PyUnicode_Check(object(d["base_class"]).ptr())) 
-#else
-    if(!PyString_Check(object(d["base_class"]).ptr())) 
-#endif
         return nullptr;
 
     return obj_ptr;
@@ -91,7 +83,6 @@ void* dict_to_nxpath_element_converter::convertible(PyObject *obj_ptr)
 //----------------------------------------------------------------------------
 string get_string_from_pyobject(PyObject *ptr)
 {
-#if PY_MAJOR_VERSION >= 3
     Py_ssize_t str_size = PyUnicode_GET_LENGTH(ptr);
     if(str_size)
     {
@@ -100,10 +91,6 @@ string get_string_from_pyobject(PyObject *ptr)
         Py_XDECREF(utf8_str);
         return result;
     }
-#else
-    if(PyString_Size(ptr))
-        return string(PyString_AsString(ptr));
-#endif
     else
         return string();
 }
@@ -111,11 +98,7 @@ string get_string_from_pyobject(PyObject *ptr)
 //----------------------------------------------------------------------------
 PyObject *get_pyobject_from_string(const string &s)
 {
-#if PY_MAJOR_VERSION >= 3
     return PyUnicode_FromString(s.c_str());
-#else 
-    return PyString_FromString(s.c_str());
-#endif
 }
    
 //----------------------------------------------------------------------------

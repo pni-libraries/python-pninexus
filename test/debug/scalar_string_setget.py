@@ -1,4 +1,3 @@
-from __future__ import print_function
 import pni.io.nx.h5 as nexus
 
 f = nexus.create_file("test.nxs", True)
