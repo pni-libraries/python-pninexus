@@ -1,4 +1,3 @@
-from __future__ import print_function
 import pni.io.nx.h5 as nexus
 import numpy
 

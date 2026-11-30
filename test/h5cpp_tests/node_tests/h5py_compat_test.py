@@ -20,7 +20,6 @@
 # Created on: Jan 31, 2018
 #     Author: Eugen Wintersberger <eugen.wintersberger@desy.de>
 #
-from __future__ import print_function
 import unittest
 from pninexus import h5cpp
 from pninexus.h5cpp.file import AccessFlags

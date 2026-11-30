@@ -135,7 +135,6 @@ following example
 
 .. code-block:: python
 
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.open_file("run1.nxs",readonly=False)
@@ -156,7 +155,6 @@ stored in a field
 
 .. code-block:: python
 
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.open_file("run1.nxs",readonly=False)
@@ -175,7 +173,6 @@ As in the :py:mod:`h5py` data can also be written from lists and nested lists.
 
 .. code-block:: python
     
-    from __future__ import print_function
     import pninexus.nexus as nexus
 
     f = nexus.create_file("run2.nxs",readonly=False)

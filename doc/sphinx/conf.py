@@ -58,8 +58,8 @@ source_suffix = '.rst'
 master_doc = 'index'
 
 # General information about the project.
-project = u'libpninexus Python bindings'
-copyright = u'2015, DESY'
+project = 'libpninexus Python bindings'
+copyright = '2015, DESY'
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
@@ -218,8 +218,8 @@ latex_elements = {
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title, author, documentclass [howto/manual]).
 latex_documents = [
-  ('index', 'pnipythonbindings.tex', u'PNI libraries Python bindings Documentation',
-   u'Eugen Wintersberger', 'manual'),
+  ('index', 'pnipythonbindings.tex', 'PNI libraries Python bindings Documentation',
+   'Eugen Wintersberger', 'manual'),
 ]
 
 # The name of an image file (relative to this directory) to place at the top of
@@ -248,8 +248,8 @@ latex_documents = [
 # One entry per manual page. List of tuples
 # (source start file, name, description, authors, manual section).
 man_pages = [
-    ('index', 'libpninexuspythonbindings', u'libpninexus Python bindings Documentation',
-     [u'Eugen Wintersberger'], 1)
+    ('index', 'libpninexuspythonbindings', 'libpninexus Python bindings Documentation',
+     ['Eugen Wintersberger'], 1)
 ]
 
 # If true, show URL addresses after external links.
@@ -262,8 +262,8 @@ man_pages = [
 # (source start file, target name, title, author,
 #  dir menu entry, description, category)
 texinfo_documents = [
-  ('index', 'libpninexusPythonbindings', u'libpninexus Python bindings Documentation',
-   u'Eugen Wintersberger', 'libpninexusPythonbindings', 'One line description of project.',
+  ('index', 'libpninexusPythonbindings', 'libpninexus Python bindings Documentation',
+   'Eugen Wintersberger', 'libpninexusPythonbindings', 'One line description of project.',
    'Miscellaneous'),
 ]
 

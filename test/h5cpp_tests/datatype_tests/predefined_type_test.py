@@ -22,7 +22,6 @@
 #             Eugen Wintersberger <eugen.wintersberger@desy.de>
 #             Jan Kotanski <jan.kotanski@desy.de>
 #
-from __future__ import print_function
 import unittest
 import numpy
 from pninexus import h5cpp

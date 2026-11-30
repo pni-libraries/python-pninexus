@@ -20,7 +20,6 @@
 # Created on: Jan 31, 2018
 #     Author: Jan Kotanski <jan.kotanski@desy.de>
 #
-from __future__ import print_function
 import unittest
 import os
 from pninexus import h5cpp

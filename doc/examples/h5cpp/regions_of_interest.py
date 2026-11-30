@@ -1,7 +1,6 @@
 #
 # example showing how to read regions of interest (2d selection in a block)
 #
-from __future__ import print_function
 from pninexus import h5cpp
 from pninexus.h5cpp.file import AccessFlags
 from pninexus.h5cpp.property import LinkCreationList, DatasetCreationList, DatasetLayout
