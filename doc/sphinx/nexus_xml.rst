@@ -1,4 +1,6 @@
-Nexus and XML 
+.. _nexus-xml:
+
+Nexus and XML
 =============
 
 Though NeXus files can be rather complicated, accessing data can be quite easy
@@ -103,8 +105,8 @@ In order to explicitly set the chunk shape use the `chunk` tag
         </chunk>
     </field>
 
-The `chunk` tag is currently not implemented due to limitations of the
-underlying `libpninexus`. 
+The `chunk` tag sets the chunk shape of the field. Its `dim` tags are
+used like those of the `dimensions` tag.
 
 Finally the `field` tag accepts an additional attribute `units` which stores
 the physical unit of the data stored in a field. 
@@ -222,12 +224,13 @@ in a different file like this
 From XML to NeXus
 -----------------
 
-To create a NeXus file from XML is rather simple. Just use the
-:py:func:`xml_to_nexus` function provided by the package 
+To create a NeXus file from XML use :py:func:`create_from_string` or
+:py:func:`create_from_file`
 
 .. code-block:: python
 
     import pninexus.nexus as nexus
+    from pninexus import h5cpp
 
     xml_struct = \
     """
@@ -236,37 +239,93 @@ To create a NeXus file from XML is rather simple. Just use the
     </group>
     """
 
-    f = nexus.create_file("test.nxs",overwrite=True)
+    f = nexus.create_file("test.nxs", h5cpp.file.AccessFlags.TRUNCATE)
     r = f.root()
 
-    nexus.xml_to_nexus(xml_struct,r)
+    nexus.create_from_string(r, xml_struct)
 
-The first argument to :py:func:`xml_to_nexus` is the XML string from which acts
-as a blue-print for the structure to create. The second argument is the parent
-object below which the structure should be created. 
+The first argument is the parent group below which the structure should be
+created, the second one the XML string, or for :py:func:`create_from_file`
+the path of an XML file. Data given in the XML, e.g. the `vector` attribute
+above, are written to the file.
 
-In the above example no data would be written to the file. This is due to a
-missing third argument to :py:func:`xml_to_nexus`: the write predicate. 
-One may does not want to write all the data from the XML to the file. It is
-therefore possible to pass a predicate function which decides whether or not
-the data for a particular offset should be written to disk. 
+XML of the NeXus Data Writer
+----------------------------
 
-If all data should be written we can use something like the following 
+Since version 3.7.0, built with libpninexus >= 3.7.0, the XML configurations
+of the `NeXus Data Writer <https://nexdatas.github.io/nxsdatawriter>`_
+(nexdatas), e.g. merged components of the NeXus Configuration Server, can be
+used:
+
+* the type names ``NX_INT8``, ``NX_POSINT``, ``NX_NUMBER``, ``NX_DATE_TIME``
+  and ``ISO8601``,
+* groups without a `name` attribute, which are named by their types without
+  the ``NX`` prefix, e.g. ``entry`` for ``NXentry``,
+* dimensions without numeric lengths, e.g. provided by datasources, which give
+  extendible fields with an initial length 0,
+* link targets with groups given by their types, e.g.
+  ``/NXentry/NXinstrument/detector/data``,
+* virtual datasets defined by `vds` tags with static maps
+
+.. code-block:: xml
+
+    <vds name="data" type="NX_INT32" units="counts">
+        <map target="scan_00001.h5://entry/data">
+            <dimensions rank="2">
+                <dim index="1" value="5"/>
+                <dim index="2" value="5"/>
+            </dimensions>
+        </map>
+        <map filename="scan_00002.h5" fieldpath="/entry/data">
+            <dimensions rank="2">
+                <dim index="1" value="5"/>
+                <dim index="2" value="5"/>
+            </dimensions>
+        </map>
+    </vds>
+
+  Maps without a `selection` are stacked along the first dimension, a
+  `selection` with `slab` (`offset`, `block`, `count`, `stride`) or `slice`
+  (`start`, `stop`, `step`) tags places a map in the virtual dataset and a
+  `sourceview` selects a part of the source dataset.
+
+Elements which cannot be built from the XML only, i.e. links with target
+datasources and virtual datasets with maps filled during the scan, are not
+created. :py:func:`create_from_string_with_report` and
+:py:func:`create_from_file_with_report` create the same objects and return
+the skipped elements as :py:class:`SkippedObject` tuples
 
 .. code-block:: python
-    
-    nexus.xml_to_nexus(xml_struct,r,lambda obj: True)
 
-The predicate function takes a single argument, the currently created NeXus
-object, and decides then whether or not data should be written by returning
-:py:const:`True` or :py:const:`False`.
-If only fields of size one should be written we can use the following approach 
+    skipped = nexus.create_from_string_with_report(r, xml_struct)
+    for item in skipped:
+        # e.g. link /entry/data/pixel_mask link target provided by a datasource
+        print(item.tag, item.path, item.reason)
+        # the XML element, e.g. to create the link when the target is known
+        print(item.xml)
+
+A few objects of the NeXus Data Writer differ from the objects created from
+the same XML by default. They are created with the opt-in ``nexdatas``
+dialect
 
 .. code-block:: python
 
-    def write_pred(obj):
-        return isinstance(obj,nexus.nxfield) and obj.size == 1
+    skipped = nexus.create_from_string_with_report(
+        r, xml_struct, nexus.Dialect.NEXDATAS)   # or "nexdatas"
 
-    nexus.xml_to_nexus(xml_struct,r,write_pred)
+With the ``nexdatas`` dialect
 
+* fields with ``<strategy mode="STEP"/>`` and a datasource get a growing
+  dimension of length 0, i.e. the first one or the one given by the `grows`
+  attribute of the strategy, and all their dimensions are unlimited, e.g.
+  ``(0, 4, 5)`` for an image with ``4x5`` pixels,
+* the attributes `signal`, `axis`, `offset`, `stride`, `restricts`,
+  `minOccus` and `maxOccus` are 64-bit integers, `primary` is a 32-bit
+  integer, `ignoreExtraGroups`, `ignoreExtraFields` and
+  `ignoreExtraAttributes` are booleans and `vector` is an array of floats;
+  values which are not numbers are written as strings,
+* links with datasources are skipped also with a `target` attribute, as their
+  targets are provided by the datasources,
+* ``$datasources.`` content of fields is not written as data.
 
+:py:const:`XML_REPORT` tells if the functions are available.

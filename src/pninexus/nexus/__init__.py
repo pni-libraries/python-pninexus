@@ -1,3 +1,5 @@
+import collections
+
 from .. import h5cpp
 import numpy
 
@@ -25,6 +27,17 @@ from ._nexus import search
 from ._nexus import create_from_file
 from ._nexus import create_from_string
 
+try:
+    # libpninexus >= 3.7
+    from ._nexus import Dialect
+    from ._nexus import _create_from_string_with_report
+    from ._nexus import _create_from_file_with_report
+    #: (:obj:`bool`) xml dialects and reports of skipped elements available
+    XML_REPORT = True
+except ImportError:
+    Dialect = None
+    XML_REPORT = False
+
 #
 # import path related functions and classes
 #
@@ -40,6 +53,77 @@ from ._nexus import make_relative
 from ._nexus import match
 from ._nexus import get_path
 from ._nexus import get_objects_
+
+
+#: xml element which was not built, e.g. a link with a target datasource
+SkippedObject = collections.namedtuple(
+    "SkippedObject", ["tag", "path", "reason", "xml"])
+
+
+def _xml_dialect(dialect):
+    """ converts a dialect name to Dialect
+
+    :param dialect: dialect, its name, e.g. "nexdatas", or None
+    :type dialect: :class:`Dialect` or :obj:`str`
+    :returns: dialect
+    :rtype: :class:`Dialect`
+    """
+    if dialect is None:
+        return Dialect.PNINEXUS
+    if isinstance(dialect, str):
+        try:
+            return getattr(Dialect, dialect.upper())
+        except AttributeError:
+            raise ValueError("Unknown xml dialect: %s" % dialect)
+    return dialect
+
+
+def create_from_string_with_report(parent, xml, dialect=None):
+    """ creates objects from an xml string and reports skipped elements
+
+    Elements which cannot be built from the xml only, e.g. links with
+    target datasources or virtual datasets with maps filled during the
+    scan of the NeXus Data Writer, are not created but returned.
+
+    :param parent: parent group
+    :type parent: :class:`pninexus.h5cpp.node.Group`
+    :param xml: xml string
+    :type xml: :obj:`str`
+    :param dialect: xml dialect, i.e. Dialect.PNINEXUS (default) or
+                    Dialect.NEXDATAS for objects created as by
+                    the NeXus Data Writer, or their names
+    :type dialect: :class:`Dialect` or :obj:`str`
+    :returns: skipped elements
+    :rtype: :obj:`list` <:class:`SkippedObject`>
+    """
+    if not XML_REPORT:
+        raise NotImplementedError(
+            "create_from_string_with_report requires libpninexus >= 3.7")
+    return [SkippedObject(*item) for item in
+            _create_from_string_with_report(
+                parent, xml, _xml_dialect(dialect))]
+
+
+def create_from_file_with_report(parent, path, dialect=None):
+    """ creates objects from an xml file and reports skipped elements
+
+    See :func:`create_from_string_with_report`.
+
+    :param parent: parent group
+    :type parent: :class:`pninexus.h5cpp.node.Group`
+    :param path: xml file path
+    :type path: :obj:`str`
+    :param dialect: xml dialect or its name
+    :type dialect: :class:`Dialect` or :obj:`str`
+    :returns: skipped elements
+    :rtype: :obj:`list` <:class:`SkippedObject`>
+    """
+    if not XML_REPORT:
+        raise NotImplementedError(
+            "create_from_file_with_report requires libpninexus >= 3.7")
+    return [SkippedObject(*item) for item in
+            _create_from_file_with_report(
+                parent, path, _xml_dialect(dialect))]
 
 
 def get_objects(base, path):
@@ -186,6 +270,8 @@ __all__ = ["is_nexus_file", "create_file", "open_file", "BaseClassFactory",
            "IsBaseClass", "IsData", "IsDetector", "IsEntry", "IsInstrument",
            "IsSample", "IsSubentry", "IsTransformation", "search",
            "create_from_file", "create_from_string", "Path",
+           "create_from_file_with_report", "create_from_string_with_report",
+           "Dialect", "SkippedObject", "XML_REPORT",
            "has_file_section", "has_attribute_section",
            "is_absolute", "is_unique", "split_path", "split_last", "join",
            "make_relative", "match", "get_path", "get_objects"]

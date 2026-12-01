@@ -42,3 +42,4 @@ The ``pninexus.nexus`` package
 
    nexus/files
    nexus/factories
+   nexus/xml

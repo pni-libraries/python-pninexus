@@ -119,3 +119,69 @@ class XMLTests(unittest.TestCase):
             self.root.get_dataset(
                 "/entry/instrument/mythen/description").read(),
             "DECTRIS strip detector")
+
+
+nexdatas_file = """
+<group name="entry" type="NXentry">
+    <group name="data" type="NXdata">
+        <field name="counts" type="NX_INT32" signal="1">
+            <strategy mode="STEP"/>
+            <datasource type="CLIENT" name="counts"/>
+        </field>
+        <link name="mask">
+            <datasource type="PYEVAL" name="mask_link"/>
+        </link>
+    </group>
+</group>
+"""
+
+
+@unittest.skipUnless(nexus.XML_REPORT,
+                     "requires libpninexus with xml dialects")
+class XMLReportTests(unittest.TestCase):
+
+    filename = os.path.join(module_path, "XMLReportTests.nxs")
+
+    def setUp(self):
+
+        self.file = nexus.create_file(self.filename, AccessFlags.TRUNCATE)
+        self.root = self.file.root()
+
+    def tearDown(self):
+
+        self.root.close()
+        self.file.close()
+
+    def test_report(self):
+
+        skipped = nexus.create_from_string_with_report(
+            self.root, nexdatas_file)
+        self.assertEqual(len(skipped), 1)
+        self.assertEqual(skipped[0].tag, "link")
+        self.assertEqual(skipped[0].path, "/entry/data/mask")
+        self.assertEqual(
+            skipped[0].reason, "link target provided by a datasource")
+        self.assertTrue(skipped[0].xml.startswith('<link name="mask">'))
+        counts = self.root.get_dataset("/entry/data/counts")
+        self.assertEqual(counts.attributes["signal"].read(), "1")
+
+    def test_nexdatas_dialect(self):
+
+        skipped = nexus.create_from_string_with_report(
+            self.root, nexdatas_file, nexus.Dialect.NEXDATAS)
+        self.assertEqual([sk.path for sk in skipped], ["/entry/data/mask"])
+        counts = self.root.get_dataset("/entry/data/counts")
+        self.assertEqual(counts.dataspace.current_dimensions, (0,))
+        self.assertEqual(counts.dataspace.maximum_dimensions,
+                         (h5cpp.dataspace.UNLIMITED,))
+        self.assertEqual(counts.attributes["signal"].read(), 1)
+
+    def test_dialect_names(self):
+
+        nexus.create_from_string_with_report(
+            self.root, nexdatas_file, "nexdatas")
+        counts = self.root.get_dataset("/entry/data/counts")
+        self.assertEqual(counts.attributes["signal"].read(), 1)
+        self.assertRaises(
+            ValueError, nexus.create_from_string_with_report,
+            self.root, nexdatas_file, "unknown")
