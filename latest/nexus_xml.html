@@ -6,11 +6,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Nexus and XML &#8212; libpninexus Python bindings 3.6.1 documentation</title>
+    <title>Nexus and XML &#8212; libpninexus Python bindings 3.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="_static/bizstyle.css?v=fcc624f5" />
     
-    <script src="_static/documentation_options.js?v=f731707b"></script>
+    <script src="_static/documentation_options.js?v=229cbe3b"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/bizstyle.js"></script>
@@ -38,7 +38,7 @@
         <li class="right" >
           <a href="nexus_links.html" title="Working with links"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">libpninexus Python bindings 3.6.1 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">libpninexus Python bindings 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="users_guide.html" >Users Guide</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="using_nexus.html" accesskey="U">Using the <code class="xref py py-mod docutils literal notranslate"><span class="pre">pninexus.nexus</span></code> package</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Nexus and XML</a></li> 
@@ -51,7 +51,7 @@
           <div class="body" role="main">
             
   <section id="nexus-and-xml">
-<h1>Nexus and XML<a class="headerlink" href="#nexus-and-xml" title="Link to this heading">¶</a></h1>
+<span id="nexus-xml"></span><h1>Nexus and XML<a class="headerlink" href="#nexus-and-xml" title="Link to this heading">¶</a></h1>
 <p>Though NeXus files can be rather complicated, accessing data can be quite easy
 as shown in the previous sections of this manual.
 However, the complexity of NeXus files can become rather painful when creating
@@ -136,8 +136,8 @@ first element set to 1. In the above example the chunk shape would be
 <span class="nt">&lt;/field&gt;</span>
 </pre></div>
 </div>
-<p>The <cite>chunk</cite> tag is currently not implemented due to limitations of the
-underlying <cite>libpninexus</cite>.</p>
+<p>The <cite>chunk</cite> tag sets the chunk shape of the field. Its <cite>dim</cite> tags are
+used like those of the <cite>dimensions</cite> tag.</p>
 <p>Finally the <cite>field</cite> tag accepts an additional attribute <cite>units</cite> which stores
 the physical unit of the data stored in a field.</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;field</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;distance&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;float32&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;m&quot;</span><span class="nt">/&gt;</span>
@@ -238,9 +238,10 @@ in a different file like this</p>
 </section>
 <section id="from-xml-to-nexus">
 <h2>From XML to NeXus<a class="headerlink" href="#from-xml-to-nexus" title="Link to this heading">¶</a></h2>
-<p>To create a NeXus file from XML is rather simple. Just use the
-<code class="xref py py-func docutils literal notranslate"><span class="pre">xml_to_nexus()</span></code> function provided by the package</p>
+<p>To create a NeXus file from XML use <code class="xref py py-func docutils literal notranslate"><span class="pre">create_from_string()</span></code> or
+<code class="xref py py-func docutils literal notranslate"><span class="pre">create_from_file()</span></code></p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">pninexus.nexus</span> <span class="k">as</span> <span class="nn">nexus</span>
+<span class="kn">from</span> <span class="nn">pninexus</span> <span class="kn">import</span> <span class="n">h5cpp</span>
 
 <span class="n">xml_struct</span> <span class="o">=</span> \
 <span class="sd">&quot;&quot;&quot;</span>
@@ -249,34 +250,91 @@ in a different file like this</p>
 <span class="sd">&lt;/group&gt;</span>
 <span class="sd">&quot;&quot;&quot;</span>
 
-<span class="n">f</span> <span class="o">=</span> <span class="n">nexus</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">&quot;test.nxs&quot;</span><span class="p">,</span><span class="n">overwrite</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">f</span> <span class="o">=</span> <span class="n">nexus</span><span class="o">.</span><span class="n">create_file</span><span class="p">(</span><span class="s2">&quot;test.nxs&quot;</span><span class="p">,</span> <span class="n">h5cpp</span><span class="o">.</span><span class="n">file</span><span class="o">.</span><span class="n">AccessFlags</span><span class="o">.</span><span class="n">TRUNCATE</span><span class="p">)</span>
 <span class="n">r</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">root</span><span class="p">()</span>
 
-<span class="n">nexus</span><span class="o">.</span><span class="n">xml_to_nexus</span><span class="p">(</span><span class="n">xml_struct</span><span class="p">,</span><span class="n">r</span><span class="p">)</span>
+<span class="n">nexus</span><span class="o">.</span><span class="n">create_from_string</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">xml_struct</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>The first argument to <code class="xref py py-func docutils literal notranslate"><span class="pre">xml_to_nexus()</span></code> is the XML string from which acts
-as a blue-print for the structure to create. The second argument is the parent
-object below which the structure should be created.</p>
-<p>In the above example no data would be written to the file. This is due to a
-missing third argument to <code class="xref py py-func docutils literal notranslate"><span class="pre">xml_to_nexus()</span></code>: the write predicate.
-One may does not want to write all the data from the XML to the file. It is
-therefore possible to pass a predicate function which decides whether or not
-the data for a particular offset should be written to disk.</p>
-<p>If all data should be written we can use something like the following</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">nexus</span><span class="o">.</span><span class="n">xml_to_nexus</span><span class="p">(</span><span class="n">xml_struct</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="k">lambda</span> <span class="n">obj</span><span class="p">:</span> <span class="kc">True</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>The predicate function takes a single argument, the currently created NeXus
-object, and decides then whether or not data should be written by returning
-<code class="xref py py-const docutils literal notranslate"><span class="pre">True</span></code> or <code class="xref py py-const docutils literal notranslate"><span class="pre">False</span></code>.
-If only fields of size one should be written we can use the following approach</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">write_pred</span><span class="p">(</span><span class="n">obj</span><span class="p">):</span>
-    <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">obj</span><span class="p">,</span><span class="n">nexus</span><span class="o">.</span><span class="n">nxfield</span><span class="p">)</span> <span class="ow">and</span> <span class="n">obj</span><span class="o">.</span><span class="n">size</span> <span class="o">==</span> <span class="mi">1</span>
+<p>The first argument is the parent group below which the structure should be
+created, the second one the XML string, or for <code class="xref py py-func docutils literal notranslate"><span class="pre">create_from_file()</span></code>
+the path of an XML file. Data given in the XML, e.g. the <cite>vector</cite> attribute
+above, are written to the file.</p>
+</section>
+<section id="xml-of-the-nexus-data-writer">
+<h2>XML of the NeXus Data Writer<a class="headerlink" href="#xml-of-the-nexus-data-writer" title="Link to this heading">¶</a></h2>
+<p>Since version 3.7.0, built with libpninexus &gt;= 3.7.0, the XML configurations
+of the <a class="reference external" href="https://nexdatas.github.io/nxsdatawriter">NeXus Data Writer</a>
+(nexdatas), e.g. merged components of the NeXus Configuration Server, can be
+used:</p>
+<ul class="simple">
+<li><p>the type names <code class="docutils literal notranslate"><span class="pre">NX_INT8</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_POSINT</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_NUMBER</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_DATE_TIME</span></code>
+and <code class="docutils literal notranslate"><span class="pre">ISO8601</span></code>,</p></li>
+<li><p>groups without a <cite>name</cite> attribute, which are named by their types without
+the <code class="docutils literal notranslate"><span class="pre">NX</span></code> prefix, e.g. <code class="docutils literal notranslate"><span class="pre">entry</span></code> for <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>,</p></li>
+<li><p>dimensions without numeric lengths, e.g. provided by datasources, which give
+extendible fields with an initial length 0,</p></li>
+<li><p>link targets with groups given by their types, e.g.
+<code class="docutils literal notranslate"><span class="pre">/NXentry/NXinstrument/detector/data</span></code>,</p></li>
+<li><p>virtual datasets defined by <cite>vds</cite> tags with static maps</p></li>
+</ul>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="w">  </span><span class="nt">&lt;vds</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_INT32&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;counts&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">target=</span><span class="s">&quot;scan_00001.h5://entry/data&quot;</span><span class="nt">&gt;</span>
+<span class="w">          </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">              </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">              </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/map&gt;</span>
+<span class="w">      </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">filename=</span><span class="s">&quot;scan_00002.h5&quot;</span><span class="w"> </span><span class="na">fieldpath=</span><span class="s">&quot;/entry/data&quot;</span><span class="nt">&gt;</span>
+<span class="w">          </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">              </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">              </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">          </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">      </span><span class="nt">&lt;/map&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/vds&gt;</span>
 
-<span class="n">nexus</span><span class="o">.</span><span class="n">xml_to_nexus</span><span class="p">(</span><span class="n">xml_struct</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">write_pred</span><span class="p">)</span>
+Maps<span class="w"> </span>without<span class="w"> </span>a<span class="w"> </span>`selection`<span class="w"> </span>are<span class="w"> </span>stacked<span class="w"> </span>along<span class="w"> </span>the<span class="w"> </span>first<span class="w"> </span>dimension,<span class="w"> </span>a
+`selection`<span class="w"> </span>with<span class="w"> </span>`slab`<span class="w"> </span>(`offset`,<span class="w"> </span>`block`,<span class="w"> </span>`count`,<span class="w"> </span>`stride`)<span class="w"> </span>or<span class="w"> </span>`slice`
+(`start`,<span class="w"> </span>`stop`,<span class="w"> </span>`step`)<span class="w"> </span>tags<span class="w"> </span>places<span class="w"> </span>a<span class="w"> </span>map<span class="w"> </span>in<span class="w"> </span>the<span class="w"> </span>virtual<span class="w"> </span>dataset<span class="w"> </span>and<span class="w"> </span>a
+`sourceview`<span class="w"> </span>selects<span class="w"> </span>a<span class="w"> </span>part<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>source<span class="w"> </span>dataset.
 </pre></div>
 </div>
+<p>Elements which cannot be built from the XML only, i.e. links with target
+datasources and virtual datasets with maps filled during the scan, are not
+created. <code class="xref py py-func docutils literal notranslate"><span class="pre">create_from_string_with_report()</span></code> and
+<code class="xref py py-func docutils literal notranslate"><span class="pre">create_from_file_with_report()</span></code> create the same objects and return
+the skipped elements as <code class="xref py py-class docutils literal notranslate"><span class="pre">SkippedObject</span></code> tuples</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">skipped</span> <span class="o">=</span> <span class="n">nexus</span><span class="o">.</span><span class="n">create_from_string_with_report</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">xml_struct</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">skipped</span><span class="p">:</span>
+    <span class="c1"># e.g. link /entry/data/pixel_mask link target provided by a datasource</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">path</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">reason</span><span class="p">)</span>
+    <span class="c1"># the XML element, e.g. to create the link when the target is known</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">xml</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>A few objects of the NeXus Data Writer differ from the objects created from
+the same XML by default. They are created with the opt-in <code class="docutils literal notranslate"><span class="pre">nexdatas</span></code>
+dialect</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">skipped</span> <span class="o">=</span> <span class="n">nexus</span><span class="o">.</span><span class="n">create_from_string_with_report</span><span class="p">(</span>
+    <span class="n">r</span><span class="p">,</span> <span class="n">xml_struct</span><span class="p">,</span> <span class="n">nexus</span><span class="o">.</span><span class="n">Dialect</span><span class="o">.</span><span class="n">NEXDATAS</span><span class="p">)</span>   <span class="c1"># or &quot;nexdatas&quot;</span>
+</pre></div>
+</div>
+<p>With the <code class="docutils literal notranslate"><span class="pre">nexdatas</span></code> dialect</p>
+<ul class="simple">
+<li><p>fields with <code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">mode=&quot;STEP&quot;/&gt;</span></code> and a datasource get a growing
+dimension of length 0, i.e. the first one or the one given by the <cite>grows</cite>
+attribute of the strategy, and all their dimensions are unlimited, e.g.
+<code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">4,</span> <span class="pre">5)</span></code> for an image with <code class="docutils literal notranslate"><span class="pre">4x5</span></code> pixels,</p></li>
+<li><p>the attributes <cite>signal</cite>, <cite>axis</cite>, <cite>offset</cite>, <cite>stride</cite>, <cite>restricts</cite>,
+<cite>minOccus</cite> and <cite>maxOccus</cite> are 64-bit integers, <cite>primary</cite> is a 32-bit
+integer, <cite>ignoreExtraGroups</cite>, <cite>ignoreExtraFields</cite> and
+<cite>ignoreExtraAttributes</cite> are booleans and <cite>vector</cite> is an array of floats;
+values which are not numbers are written as strings,</p></li>
+<li><p>links with datasources are skipped also with a <cite>target</cite> attribute, as their
+targets are provided by the datasources,</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$datasources.</span></code> content of fields is not written as data.</p></li>
+</ul>
+<p><code class="xref py py-const docutils literal notranslate"><span class="pre">XML_REPORT</span></code> tells if the functions are available.</p>
 </section>
 </section>
 
@@ -300,6 +358,7 @@ If only fields of size one should be written we can use the following approach</
 </ul>
 </li>
 <li><a class="reference internal" href="#from-xml-to-nexus">From XML to NeXus</a></li>
+<li><a class="reference internal" href="#xml-of-the-nexus-data-writer">XML of the NeXus Data Writer</a></li>
 </ul>
 </li>
 </ul>
@@ -331,6 +390,7 @@ If only fields of size one should be written we can use the following approach</
       <li><a class="reference external" href="index/../../latest/index.html">v:latest</a></li>
       <li><a class="reference external" href="index/../../stable/index.html">v:stable</a></li>
       
+      <li><a class="reference external" href="index/../../v3.7.0/index.html">v3.7.0</a></li>
       <li><a class="reference external" href="index/../../v3.6.1/index.html">v3.6.1</a></li>
       <li><a class="reference external" href="index/../../v3.6.0/index.html">v3.6.0</a></li>
       <li><a class="reference external" href="index/../../v3.5.0/index.html">v3.5.0</a></li>
@@ -370,7 +430,7 @@ If only fields of size one should be written we can use the following approach</
         <li class="right" >
           <a href="nexus_links.html" title="Working with links"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="index.html">libpninexus Python bindings 3.6.1 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="index.html">libpninexus Python bindings 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="users_guide.html" >Users Guide</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="using_nexus.html" >Using the <code class="xref py py-mod docutils literal notranslate"><span class="pre">pninexus.nexus</span></code> package</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">Nexus and XML</a></li> 
